@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.shoussam.prayer-times",
+  "name": "Prayer Times",
+  "version": "1.0.0",
+  "author": "Houssam Salek",
+  "license": "MIT",
+  "homepage": "https://github.com/SHoussam/omarchy-prayer-times",
+  "preview": "preview.png",
+  "description": "Daily Islamic prayer times for your city in the style of Elsewhen, with 24-hour daylight progress strips, Qibla compass, Hijri date, and prayer alerts.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "Panel.qml"
+  },
+  "barWidget": {
+    "displayName": "Prayer Times",
+    "description": "Daily prayer times with daylight strips, Hijri date, Qibla compass, and alerts.",
+    "category": "Time",
+    "aliases": [
+      "prayer",
+      "salat",
+      "athan",
+      "adhan",
+      "prayer times"
+    ],
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {
+      "city": {
+        "name": "Tangier",
+        "region": "Tanger-Tetouan-Al Hoceima, MA",
+        "lat": 35.76727,
+        "lon": -5.79975,
+        "zone": "Africa/Casablanca"
+      },
+      "notify": true,
+      "notifyBeforeMinutes": 10,
+      "method": 0
+    },
+    "schema": [
+      {
+        "key": "hour24",
+        "type": "boolean",
+        "label": "24-hour time (unset follows the system)"
+      },
+      {
+        "key": "notify",
+        "type": "boolean",
+        "label": "Desktop notifications before and at each prayer",
+        "defaultValue": true
+      },
+      {
+        "key": "notifyBeforeMinutes",
+        "type": "number",
+        "label": "Minutes before prayer to send reminder (0 to disable)",
+        "defaultValue": 10
+      },
+      {
+        "key": "method",
+        "type": "number",
+        "label": "Aladhan calculation method id (0 = auto by location)",
+        "defaultValue": 0
+      }
+    ]
+  }
+}

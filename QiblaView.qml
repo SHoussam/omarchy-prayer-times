@@ -262,6 +262,7 @@ Column {
   }
 
   component StatTile: Rectangle {
+    id: tile
     property string label: ""
     property string value: ""
     Layout.fillWidth: true
@@ -280,7 +281,7 @@ Column {
 
       Text {
         textFormat: Text.PlainText
-        text: parent.parent.label
+        text: tile.label
         color: view.fainter
         font.family: view.fontFamily
         font.pixelSize: Style.font.caption
@@ -289,7 +290,7 @@ Column {
       Text {
         width: parent.width
         textFormat: Text.PlainText
-        text: parent.parent.value
+        text: tile.value
         color: view.foreground
         font.family: view.fontFamily
         font.pixelSize: Style.font.bodySmall

@@ -107,9 +107,15 @@ Panel {
   readonly property bool searchingCity: citySearch ? citySearch.active : false
   onSearchingCityChanged: if (!searchingCity && scroller) scroller.scrollToTop()
 
-  // ---- styling (matching Elsewhen)
-  implicitWidth: button.implicitWidth
-  implicitHeight: button.implicitHeight
+  // ---- styling & bar orientation (horizontal + vertical bar support)
+  property string fixedEdge: "center"
+  readonly property bool vertical: root.bar ? root.bar.vertical : false
+  readonly property int barSize: root.bar && root.bar.barSize > 0
+    ? root.bar.barSize
+    : (vertical ? Style.bar.sizeVertical : Style.bar.sizeHorizontal)
+
+  implicitWidth: root.vertical ? root.barSize : button.implicitWidth
+  implicitHeight: root.vertical ? button.implicitHeight : root.barSize
 
   readonly property color foreground: bar ? bar.foreground : Commons.Color.foreground
   readonly property color dim: Qt.darker(foreground, 1.55)
